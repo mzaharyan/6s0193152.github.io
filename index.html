@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор стоимости услуги</title>
+    <link rel="stylesheet" href="assets.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator">
+            <h1>Калькулятор стоимости услуги</h1>
+            
+            <div class="form-group">
+                <label for="quantity">Количество:</label>
+                <input type="number" id="quantity" min="1" value="1">
+            </div>
+
+            <div class="form-group">
+                <label>Тип услуги:</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="serviceType" value="basic" checked>
+                        <span class="radio-custom"></span>
+                        Базовая услуга - 1000 руб.
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="serviceType" value="premium">
+                        <span class="radio-custom"></span>
+                        Премиум услуга - 2000 руб.
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="serviceType" value="vip">
+                        <span class="radio-custom"></span>
+                        VIP услуга - 3000 руб.
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group" id="optionsGroup" style="display: none;">
+                <label for="options">Дополнительные опции:</label>
+                <select id="options">
+                    <option value="0">Без дополнительных опций</option>
+                    <option value="500">Срочное выполнение (+500 руб)</option>
+                    <option value="1000">Расширенная поддержка (+1000 руб)</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="propertyGroup" style="display: none;">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="property">
+                    <span class="checkbox-custom"></span>
+                    Включить премиум функцию (+1500 руб)
+                </label>
+            </div>
+
+            <div class="result" id="result">
+                <div class="price-breakdown">
+                    <div class="price-item">
+                        <span>Базовая стоимость:</span>
+                        <span id="basePrice">1000 руб</span>
+                    </div>
+                    <div class="price-item" id="optionsPriceItem" style="display: none;">
+                        <span>Дополнительные опции:</span>
+                        <span id="optionsPrice">0 руб</span>
+                    </div>
+                    <div class="price-item" id="propertyPriceItem" style="display: none;">
+                        <span>Премиум функция:</span>
+                        <span id="propertyPrice">0 руб</span>
+                    </div>
+                    <div class="price-item total">
+                        <span>Итого:</span>
+                        <span id="totalPrice">1000 руб</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
